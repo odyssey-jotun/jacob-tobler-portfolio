@@ -1,0 +1,111 @@
+/* Jacob Tobler portfolio: shared page system for the template and the sample.
+   Landscape letter, dark gallery pages so painted miniatures carry the color. */
+@page { size: 11in 8.5in; margin: 0; }
+:root {
+  --bg: #141416;
+  --panel: #1c1d20;
+  --rule: #2e3034;
+  --ink: #eeebe5;
+  --soft: #aaa69f;
+  --mat: #3aa6d6;      /* Jacob's blue painting mat */
+  --radius: 18px;
+  --head: "Avenir Next Condensed", "Avenir Next", sans-serif;
+  --body: "Avenir Next", "Avenir", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--body); font-size: 11.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+
+.page { width: 11in; height: 8.5in; padding: 0.55in 0.6in 0.5in; position: relative; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.foot { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.28in; display: flex; justify-content: space-between; font-size: 8pt; color: var(--soft); letter-spacing: 0.02em; }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.05; }
+h1 { font-size: 54pt; letter-spacing: -0.01em; }
+h2 { font-size: 30pt; margin-bottom: 0.12in; }
+h3 { font-size: 15pt; margin-bottom: 0.06in; }
+p + p { margin-top: 0.1in; }
+.lede { font-size: 13pt; color: var(--ink); }
+.soft { color: var(--soft); }
+
+/* Spec card: the caption every piece carries */
+.spec { width: 100%; border-collapse: collapse; margin: 0.14in 0 0.12in; font-size: 10pt; }
+.spec th { text-align: left; font-weight: 500; color: var(--soft); width: 1.05in; padding: 0.055in 0.1in 0.055in 0; vertical-align: top; }
+.spec td { padding: 0.055in 0; vertical-align: top; }
+.spec tr { border-top: 1px solid var(--rule); }
+.spec tr:last-child { border-bottom: 1px solid var(--rule); }
+.note { font-size: 10.5pt; }
+
+/* Cover */
+.cover { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0.5in; height: 100%; }
+.cover .words { display: flex; flex-direction: column; justify-content: center; }
+.cover .words .lede { margin-top: 0.18in; max-width: 3.6in; }
+.cover .contact { margin-top: 0.45in; font-size: 10.5pt; line-height: 1.7; }
+
+/* Feature: one big photo, two details, spec card */
+.feature { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.38in; height: 7.15in; }
+.feature.flip { grid-template-columns: 1fr 1.35fr; }
+.feature.flip .hero { order: 2; }
+.feature .hero { height: 100%; }
+.feature .side { display: flex; flex-direction: column; min-height: 0; }
+.feature .details { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; margin-top: auto; height: 2.35in; }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0.5in; height: 7.15in; }
+.about .words { display: flex; flex-direction: column; justify-content: center; }
+
+/* Gallery: one large tile, four small */
+.gallery { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.2in; flex: 1; min-height: 0; margin-top: 0.06in; }
+.gallery figure { position: relative; min-height: 0; display: flex; flex-direction: column; }
+.gallery figure:first-child { grid-row: 1 / 3; }
+.gallery .shot { flex: 1; min-height: 0; }
+.gallery figcaption { font-size: 9pt; padding-top: 0.06in; line-height: 1.3; }
+.gallery figcaption b { font-weight: 600; font-size: 10pt; display: block; }
+
+/* Process strip */
+.process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.16in; margin-top: 0.12in; }
+.process .shot { height: 3.9in; }
+.process figcaption { font-size: 9.5pt; padding-top: 0.08in; line-height: 1.3; text-align: center; }
+.process figcaption b { display: block; font-weight: 600; font-size: 10.5pt; }
+.process-text { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5in; margin-top: 0.28in; font-size: 10.5pt; }
+
+/* Three centered columns (levels, how-to) */
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.32in; margin-top: 0.1in; flex: 1; min-height: 0; }
+.cols.four { grid-template-columns: repeat(4, 1fr); gap: 0.26in; }
+.col { display: flex; flex-direction: column; min-height: 0; }
+.col .shot { height: 2.35in; margin-bottom: 0.14in; }
+.col .icon { width: 30px; height: 30px; margin: 0 auto 0.08in; color: var(--mat); }
+.col .icon svg { width: 100%; height: 100%; }
+.col h3 { text-align: center; }
+.col .tag { text-align: center; font-size: 9.5pt; color: var(--soft); margin-bottom: 0.1in; }
+.col ul { padding-left: 0.17in; font-size: 10pt; line-height: 1.4; }
+.col li + li { margin-top: 0.04in; }
+.col .price { margin-top: auto; padding-top: 0.1in; border-top: 1px solid var(--rule); font-size: 10pt; text-align: center; }
+.col p { font-size: 10pt; }
+
+.band { display: grid; grid-template-columns: 1fr 1.1fr; gap: 0.45in; align-items: stretch; margin-top: 0.3in; height: 2.6in; }
+.band .contact { display: flex; flex-direction: column; justify-content: center; font-size: 11pt; line-height: 1.75; }
+.band .contact h3 { margin-bottom: 0.1in; }
+
+/* Template-only: placeholder frames and fill-in fields */
+.frame { border: 1.5px dashed #4a4d53; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0.2in; color: var(--soft); font-size: 9.5pt; line-height: 1.4; height: 100%; background: var(--panel); }
+.frame b { display: block; color: var(--ink); font-weight: 600; font-size: 10.5pt; margin-bottom: 0.04in; }
+.fill { color: var(--mat); }
+.guide { font-size: 9.5pt; color: var(--soft); margin-top: 0.08in; line-height: 1.4; }
+
+/* Fixes after first render */
+.feature { grid-template-rows: minmax(0, 1fr); }
+.feature .side { overflow: hidden; }
+.feature .details { height: 2.25in; }
+/* Wide feature: for landscape photos (hero on top-left, two details under it) */
+.feature.wide { grid-template-columns: 6.1in 1fr; }
+.feature.wide .left { display: grid; grid-template-rows: 4.575in 1fr; gap: 0.16in; min-height: 0; }
+.feature.wide .left .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; min-height: 0; }
+.process .shot { height: 4.35in; }
+.col .shot { height: 3.05in; }
+.cols.four { flex: none; }
+.cols.four .col p { text-align: center; }
+.band { margin-top: auto; margin-bottom: 0.2in; height: 4.1in; }
+.cols { margin-bottom: 0.3in; }
+.col .tag.fill { color: var(--mat); }

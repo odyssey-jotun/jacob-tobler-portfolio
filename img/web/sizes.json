@@ -1,0 +1,94 @@
+{
+ "angron-basecoat": [
+  1200,
+  1600
+ ],
+ "angron-crown": [
+  1200,
+  1600
+ ],
+ "angron-front": [
+  1200,
+  1600
+ ],
+ "angron-glow": [
+  1200,
+  1600
+ ],
+ "angron-left": [
+  1200,
+  1600
+ ],
+ "angron-parts": [
+  1200,
+  1600
+ ],
+ "angron-primed": [
+  1200,
+  1600
+ ],
+ "beholder-blue-2": [
+  1200,
+  1600
+ ],
+ "beholder-blue-3": [
+  1600,
+  1200
+ ],
+ "beholder-blue": [
+  1200,
+  1600
+ ],
+ "beholder-green": [
+  1600,
+  1200
+ ],
+ "booth": [
+  1600,
+  1200
+ ],
+ "goblin": [
+  1600,
+  1574
+ ],
+ "jacob": [
+  1200,
+  1600
+ ],
+ "knight": [
+  1200,
+  1600
+ ],
+ "lantern-airbrush": [
+  1600,
+  1200
+ ],
+ "lantern-cloak": [
+  1600,
+  1200
+ ],
+ "lantern-front": [
+  1600,
+  1200
+ ],
+ "mage-detail": [
+  1200,
+  1600
+ ],
+ "mage-front": [
+  1200,
+  1600
+ ],
+ "mage-table": [
+  1200,
+  1600
+ ],
+ "rider": [
+  1600,
+  1200
+ ],
+ "tyranid": [
+  1200,
+  1600
+ ]
+}
